@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write a permutation of $[n]=\\{1,\\ldots,n\\}$ as $\\pi_1\\cdots\\pi_n$.",
+      "id": "permutation-domain",
+      "lean_fragment": "word.Perm (List.range' 1 n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is Fishburn if there are no indices $1\\le i<i+1<j\\le n$ with $\\pi_i=\\pi_j+1<\\pi_{i+1}$.",
+      "id": "fishburn-restriction",
+      "lean_fragment": "def EggeFishburnTenFourteen.isFishburn (word : List ℕ) : Prop :=\n  ∀ i j, i + 1 < j → j < word.length →\n    ¬ (word.getD i 0 = word.getD j 0 + 1 ∧ word.getD j 0 + 1 < word.getD (i + 1) 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A permutation avoids a classical pattern if it has no subsequence with the same length and relative order as the pattern. Write $F_n(\\tau_1,\\ldots,\\tau_k)$ for the Fishburn permutations of $[n]$ that avoid all $k$ patterns.",
+      "id": "classical-avoidance",
+      "lean_fragment": "def EggeFishburnTenFourteen.occurs (pattern word : List ℕ) : Prop :=\n  let ranks := pattern.foldr max 0\n  ∃ values : ℕ → ℕ,\n    (∀ r, 1 ≤ r → r < ranks → values r < values (r + 1)) ∧\n    (∀ r, 1 ≤ r → r ≤ ranks → values r ∈ word) ∧\n    (pattern.map values).Sublist word\n\n/-- Fishburn permutations of 1 through n avoiding 321 and the given pattern. -/\ndef EggeFishburnTenFourteen.fishburnAvoiders (n : ℕ) (pattern : List ℕ) : Set (List ℕ) :=\n  {word | word.Perm (List.range' 1 n) ∧ EggeFishburnTenFourteen.isFishburn word ∧\n    ¬ EggeFishburnTenFourteen.occurs [3, 2, 1] word ∧ ¬ EggeFishburnTenFourteen.occurs pattern word}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P_0=0$, $P_1=1$ and $P_n=2P_{n-1}+P_{n-2}$ for $n\\ge 2$.",
+      "id": "pell-recurrence",
+      "lean_fragment": "def EggeFishburnTenFourteen.pell : ℕ → ℕ\n  | 0 => 0\n  | 1 => 1\n  | n + 2 => 2 * EggeFishburnTenFourteen.pell (n + 1) + EggeFishburnTenFourteen.pell n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P_0=0$, $P_1=1$ and $P_n=2P_{n-1}+P_{n-2}$ for $n\\ge 2$. Egge conjectured that, for every integer $n\\ge 1$,\n$$|F_n(321,31452)|=|F_n(321,31524)|=|F_n(321,41523)|=\\frac{P_n+P_{n-1}+1}{2}.$$",
+      "id": "three-fishburn-counts",
+      "lean_fragment": "  ∀ n : ℕ, 1 ≤ n →\n    let a := (EggeFishburnTenFourteen.fishburnAvoiders n [3, 1, 4, 5, 2]).ncard\n    let b := (EggeFishburnTenFourteen.fishburnAvoiders n [3, 1, 5, 2, 4]).ncard\n    let c := (EggeFishburnTenFourteen.fishburnAvoiders n [4, 1, 5, 2, 3]).ncard\n    let q := (EggeFishburnTenFourteen.pell n + EggeFishburnTenFourteen.pell (n - 1) + 1) / 2\n    a = b ∧ b = c ∧ c = q ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "As a consequence, for every $n\\ge 1$ and each pattern $\\sigma$ in Table 3, the number of involutions of $[n]$ (permutations $\\pi$ with $\\pi\\circ\\pi=\\mathrm{id}$) that avoid both $3412$ and $\\sigma$",
+      "id": "involution-classes",
+      "lean_fragment": "def EggeFishburnTenFourteen.involutionAvoiders (n : ℕ) (pattern : List ℕ) : Set (List ℕ) :=\n  {word | word.Perm (List.range' 1 n) ∧\n    (∀ i < n, word.getD (word.getD i 0 - 1) 0 = i + 1) ∧\n    ¬ EggeFishburnTenFourteen.occurs [3, 4, 1, 2] word ∧ ¬ EggeFishburnTenFourteen.occurs pattern word}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The patterns in Table 3 are $3421$, $4312$, $32541$, $52143$, $51432$, $43251$, $25431$, $53214$, $14352$, $15324$, $41325$, $24315$, $21534$, $23154$, $21453$, $31254$, $13542$, $15243$, $42135$, $32415$, $54231$, $53421$.",
+      "id": "table-3-membership",
+      "lean_fragment": "def EggeFishburnTenFourteen.table3 : List (List ℕ) :=\n  [[3, 4, 2, 1], [4, 3, 1, 2], [3, 2, 5, 4, 1], [5, 2, 1, 4, 3],\n   [5, 1, 4, 3, 2], [4, 3, 2, 5, 1], [2, 5, 4, 3, 1], [5, 3, 2, 1, 4],\n   [1, 4, 3, 5, 2], [1, 5, 3, 2, 4], [4, 1, 3, 2, 5],\n   [2, 4, 3, 1, 5], [2, 1, 5, 3, 4], [2, 3, 1, 5, 4], [2, 1, 4, 5, 3],\n   [3, 1, 2, 5, 4], [1, 3, 5, 4, 2], [1, 5, 2, 4, 3], [4, 2, 1, 3, 5],\n   [3, 2, 4, 1, 5], [5, 4, 2, 3, 1], [5, 3, 4, 2, 1]]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "As a consequence, for every $n\\ge 1$ and each pattern $\\sigma$ in Table 3, the number of involutions of $[n]$ (permutations $\\pi$ with $\\pi\\circ\\pi=\\mathrm{id}$) that avoid both $3412$ and $\\sigma$ is equal to each of the three Fishburn counts. Egge’s earlier enumeration gives the same Pell-number expression for each such involution count.",
+      "id": "table-3-corollary",
+      "lean_fragment": "    a = b ∧ b = c ∧ c = q ∧\n      ∀ pattern ∈ EggeFishburnTenFourteen.table3,\n        (EggeFishburnTenFourteen.involutionAvoiders n pattern).ncard = a",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f51fd57435fa6953e3a7d573ad795390f549bf2a",
+  "reading": {
+    "en": {
+      "contribution": "The target captures the three uniform Fishburn counts and all 22 Table 3 comparisons for every positive length.",
+      "credit": "Eric S. Egge proposed Conjecture 10.14 in arXiv:2208.01484v1 (2022) and previously enumerated the involutions in arXiv:math/0307050v1 §8. Yujie Du and Philip B. Zhang proved the three Fishburn counts in arXiv:2302.13767v3, Theorems 4.4–4.6. The two results imply the Table 3 comparisons.",
+      "motivation": "The Pell sequence connects the enumeration of pattern-avoiding Fishburn permutations with that of pattern-avoiding involutions.",
+      "statement": "Write a permutation of $[n]=\\{1,\\ldots,n\\}$ as $\\pi_1\\cdots\\pi_n$. It is Fishburn if there are no indices $1\\le i<i+1<j\\le n$ with $\\pi_i=\\pi_j+1<\\pi_{i+1}$. A permutation avoids a classical pattern if it has no subsequence with the same length and relative order as the pattern. Write $F_n(\\tau_1,\\ldots,\\tau_k)$ for the Fishburn permutations of $[n]$ that avoid all $k$ patterns.\n\nLet $P_0=0$, $P_1=1$ and $P_n=2P_{n-1}+P_{n-2}$ for $n\\ge 2$. Egge conjectured that, for every integer $n\\ge 1$,\n$$|F_n(321,31452)|=|F_n(321,31524)|=|F_n(321,41523)|=\\frac{P_n+P_{n-1}+1}{2}.$$\n\nAs a consequence, for every $n\\ge 1$ and each pattern $\\sigma$ in Table 3, the number of involutions of $[n]$ (permutations $\\pi$ with $\\pi\\circ\\pi=\\mathrm{id}$) that avoid both $3412$ and $\\sigma$ is equal to each of the three Fishburn counts. Egge’s earlier enumeration gives the same Pell-number expression for each such involution count.\n\nThe patterns in Table 3 are $3421$, $4312$, $32541$, $52143$, $51432$, $43251$, $25431$, $53214$, $14352$, $15324$, $41325$, $24315$, $21534$, $23154$, $21453$, $31254$, $13542$, $15243$, $42135$, $32415$, $54231$, $53421$.",
+      "title": "Egge’s Conjecture 10.14 on Pell-number counts for three classes of Fishburn permutations"
+    },
+    "zh": {
+      "contribution": "形式目标覆盖每个正长度的三条 Fishburn 计数及表 3 全部 22 个模式对应的对合计数比较。",
+      "credit": "Eric S. Egge 在 arXiv:2208.01484v1（2022）提出猜想 10.14，早先在 arXiv:math/0307050v1 第 8 节给出对合计数。Yujie Du 与 Philip B. Zhang 在 arXiv:2302.13767v3 的定理 4.4–4.6 证明了三条 Fishburn 计数。两项结果共同推出表 3 的比较。",
+      "motivation": "Pell 数公式将三类模式避免 Fishburn 置换与多类模式避免对合的计数联系起来。",
+      "statement": "将 $[n]=\\{1,\\ldots,n\\}$ 的置换写成单行记号 $\\pi_1\\cdots\\pi_n$。若不存在下标 $1\\le i<i+1<j\\le n$ 使得 $\\pi_i=\\pi_j+1<\\pi_{i+1}$，则称其为 Fishburn 置换。若置换没有与给定经典模式等长且相对次序相同的子序列，则称它避免该模式。记 $F_n(\\tau_1,\\ldots,\\tau_k)$ 为 $[n]$ 上避免所列全部 $k$ 个模式的 Fishburn 置换集合。\n\n设 $P_0=0$、$P_1=1$，且当 $n\\ge 2$ 时 $P_n=2P_{n-1}+P_{n-2}$。Egge 猜想对每个整数 $n\\ge 1$，都有\n$$|F_n(321,31452)|=|F_n(321,31524)|=|F_n(321,41523)|=\\frac{P_n+P_{n-1}+1}{2}.$$\n\n作为推论，对每个 $n\\ge 1$ 和表 3 中的每个模式 $\\sigma$，同时避免 $3412$ 和 $\\sigma$ 的 $[n]$ 上对合（满足 $\\pi\\circ\\pi=\\mathrm{id}$ 的置换）的个数，等于上面三个 Fishburn 类各自的个数。Egge 早先已证明这些对合各类的计数等于同一个 Pell 数表达式。\n\n表 3 所列模式为 $3421$, $4312$, $32541$, $52143$, $51432$, $43251$, $25431$, $53214$, $14352$, $15324$, $41325$, $24315$, $21534$, $23154$, $21453$, $31254$, $13542$, $15243$, $42135$, $32415$, $54231$, $53421$。",
+      "title": "Egge 关于三类 Fishburn 置换的 Pell 数计数猜想 10.14"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-001647-C954-EggeFishburnPellConjecture1014",
+  "review_scope": {
+    "boundary_cases": "n=1 is included and gives 1 throughout. Length zero is outside the source conjecture. Below a pattern’s length, its avoidance is automatic.",
+    "correspondence": {
+      "conclusion": "The three Fishburn counts agree with (P_n+P_(n−1)+1)/2, and every specified involution count agrees with each Fishburn count.",
+      "correspondence": "The chained equalities and the Table 3 equality with the first count give all source equalities by transitivity. The two languages preserve exactly the same domains and comparisons.",
+      "definitions": "One-line permutations of [n], Fishburn bivincular avoidance, classical relative-order sublists, involutions, Pell recurrence and the 22 literal Table 3 patterns.",
+      "hypotheses": "Every positive length n, and every stated pattern of Table 3 in the involution conjunct.",
+      "reviewer": "site-review-GrC1WyUQtv3azvSJQ5kgldIIukims9LTd_oTH9sMAM0",
+      "scope": "The v1 origin is a conjecture and reports checks through n=16. Later written results cover all count equalities. The separate request below Table 3 asks for a global Fishburn to interval-order bijection restricting to one of these classes and the interval orders without a 3-element antichain.",
+      "source_statement": "Egge arXiv:2208.01484v1 §10 pp. 37–38, Conjecture 10.14 and Table 3. Definitions are in §1 pp. 1 and 3."
+    },
+    "dependencies": "Frozen Target.lean elaborates on Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Egge §8 and Du and Zhang Theorems 4.4–4.6 supply the mathematical count inputs for the published implication.",
+    "domains": "For each n≥1, permutation words are exactly rearrangements of [1,…,n]. Table 3 patterns are full-rank permutations of length four or five.",
+    "nonvacuity": "The identity belongs to all 25 finite classes. Independently verified finite enumeration through n=8 and exact Pell division at each positive n.",
+    "preparer": "site-publication-f51fd57435fa6953e3a7d573ad795390f549bf2a",
+    "reviewer": "site-review-GrC1WyUQtv3azvSJQ5kgldIIukims9LTd_oTH9sMAM0",
+    "source_sha256": "c5b2d449975218323607d73623b5efa36dd8fb4d325da5212c85fa6b24066572",
+    "target_digest": "2760930bec44f578afd6dc42b0739f39f7732a1bf89f2b989dfcb8ea2b18e391"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eric S. Egge"
+    ],
+    "locator": "Eric S. Egge, Pattern-Avoiding Fishburn Permutations and Ascent Sequences, arXiv:2208.01484v1 (2022). §10, Conjecture 10.14, p. 37, and Table 3, p. 38. Definitions in §1, pp. 1 and 3.",
+    "path": "README.md",
+    "prior_credit": "Eric S. Egge proposed the three Fishburn counts in 2022 and reported verification through n = 16. Egge previously proved the involution enumerations for the 22 patterns (arXiv:math/0307050v1, §8, p. 24, 2003 preprint and 2004 journal article). Yujie Du and Philip B. Zhang proved the three Fishburn formulas for n ≥ 1 in arXiv:2302.13767v3, Theorems 4.4–4.6 (2024). The Fishburn and involution formulas together give the Table 3 corollary.",
+    "revision": "f51fd57435fa6953e3a7d573ad795390f549bf2a",
+    "sha256": "c5b2d449975218323607d73623b5efa36dd8fb4d325da5212c85fa6b24066572"
+  },
+  "source_digest": "c5b2d449975218323607d73623b5efa36dd8fb4d325da5212c85fa6b24066572",
+  "sources": {
+    "README.md": {
+      "sha256": "c5b2d449975218323607d73623b5efa36dd8fb4d325da5212c85fa6b24066572"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.GetD\nimport Mathlib.Data.List.Range\nimport Mathlib.Data.Set.Card\n\n/-- The Fishburn restriction on one-line words, with zero-based positions. -/\ndef EggeFishburnTenFourteen.isFishburn (word : List ℕ) : Prop :=\n  ∀ i j, i + 1 < j → j < word.length →\n    ¬ (word.getD i 0 = word.getD j 0 + 1 ∧ word.getD j 0 + 1 < word.getD (i + 1) 0)\n\n/-- A classical occurrence chooses a subsequence by substituting increasing\nvalues for the consecutive ranks of the pattern. -/\ndef EggeFishburnTenFourteen.occurs (pattern word : List ℕ) : Prop :=\n  let ranks := pattern.foldr max 0\n  ∃ values : ℕ → ℕ,\n    (∀ r, 1 ≤ r → r < ranks → values r < values (r + 1)) ∧\n    (∀ r, 1 ≤ r → r ≤ ranks → values r ∈ word) ∧\n    (pattern.map values).Sublist word\n\n/-- Fishburn permutations of 1 through n avoiding 321 and the given pattern. -/\ndef EggeFishburnTenFourteen.fishburnAvoiders (n : ℕ) (pattern : List ℕ) : Set (List ℕ) :=\n  {word | word.Perm (List.range' 1 n) ∧ EggeFishburnTenFourteen.isFishburn word ∧\n    ¬ EggeFishburnTenFourteen.occurs [3, 2, 1] word ∧ ¬ EggeFishburnTenFourteen.occurs pattern word}\n\n/-- Involutions of 1 through n avoiding 3412 and the given pattern.\nSubtracting one converts a permutation value into a zero-based position. -/\ndef EggeFishburnTenFourteen.involutionAvoiders (n : ℕ) (pattern : List ℕ) : Set (List ℕ) :=\n  {word | word.Perm (List.range' 1 n) ∧\n    (∀ i < n, word.getD (word.getD i 0 - 1) 0 = i + 1) ∧\n    ¬ EggeFishburnTenFourteen.occurs [3, 4, 1, 2] word ∧ ¬ EggeFishburnTenFourteen.occurs pattern word}\n\ndef EggeFishburnTenFourteen.pell : ℕ → ℕ\n  | 0 => 0\n  | 1 => 1\n  | n + 2 => 2 * EggeFishburnTenFourteen.pell (n + 1) + EggeFishburnTenFourteen.pell n\n\n/-- The two rows of Table 3, in order. -/\ndef EggeFishburnTenFourteen.table3 : List (List ℕ) :=\n  [[3, 4, 2, 1], [4, 3, 1, 2], [3, 2, 5, 4, 1], [5, 2, 1, 4, 3],\n   [5, 1, 4, 3, 2], [4, 3, 2, 5, 1], [2, 5, 4, 3, 1], [5, 3, 2, 1, 4],\n   [1, 4, 3, 5, 2], [1, 5, 3, 2, 4], [4, 1, 3, 2, 5],\n   [2, 4, 3, 1, 5], [2, 1, 5, 3, 4], [2, 3, 1, 5, 4], [2, 1, 4, 5, 3],\n   [3, 1, 2, 5, 4], [1, 3, 5, 4, 2], [1, 5, 2, 4, 3], [4, 2, 1, 3, 5],\n   [3, 2, 4, 1, 5], [5, 4, 2, 3, 1], [5, 3, 4, 2, 1]]\n\n/-- Egge, arXiv:2208.01484v1, Conjecture 10.14, including its Table 3 corollary. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    let a := (EggeFishburnTenFourteen.fishburnAvoiders n [3, 1, 4, 5, 2]).ncard\n    let b := (EggeFishburnTenFourteen.fishburnAvoiders n [3, 1, 5, 2, 4]).ncard\n    let c := (EggeFishburnTenFourteen.fishburnAvoiders n [4, 1, 5, 2, 3]).ncard\n    let q := (EggeFishburnTenFourteen.pell n + EggeFishburnTenFourteen.pell (n - 1) + 1) / 2\n    a = b ∧ b = c ∧ c = q ∧\n      ∀ pattern ∈ EggeFishburnTenFourteen.table3,\n        (EggeFishburnTenFourteen.involutionAvoiders n pattern).ncard = a\n",
+    "state": "preparing",
+    "target_digest": "2760930bec44f578afd6dc42b0739f39f7732a1bf89f2b989dfcb8ea2b18e391"
+  },
+  "target_id": "proposition"
+}
