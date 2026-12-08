@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=1 the domain consists of the singleton word [1].",
+      "clause": "permutation-domain",
+      "conclusion": "Each eligible word represents exactly one permutation of [n] and occurs once in its set.",
+      "definitions": "List.range' 1 n is the increasing list of exactly the values from 1 through n. List.Perm preserves multiplicity.",
+      "dependencies": "List.range', List.Perm, List.permutations and Set.ncard. Finiteness was checked independently in Lean.",
+      "hypotheses": "Each set comprehension requires permutation membership. The outer target assumes 1 ≤ n.",
+      "nonvacuity": "The increasing word belongs to the domain at each positive length. Its finite permutation list bounds both sets.",
+      "quantifiers": "For each positive integer length n, each candidate word is a list of natural numbers.",
+      "scope_and_credit": "Egge v1 §1 gives one-line permutation notation and the domains of its avoidance classes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no triple at lengths 1 or 2. At length 3 the word 231 is the forbidden triple.",
+      "clause": "fishburn-restriction",
+      "conclusion": "There is no occurrence of the bivincular pattern (231,{1},{1}).",
+      "definitions": "The first two positions i and i+1 are adjacent. The two value conditions together require word[i]=word[j]+1 and word[i]<word[i+1].",
+      "dependencies": "List.getD on valid natural indices and strict natural order.",
+      "hypotheses": "Permutation membership fixes length n. The guards put i, i+1 and j inside the list, so getD uses actual entries.",
+      "nonvacuity": "The identity word has no later smaller entry and satisfies the condition at every length.",
+      "quantifiers": "For every pair of zero-based indices i,j with i+1<j and j<word.length.",
+      "scope_and_credit": "Egge v1 §1 p. 1 defines the Fishburn pattern. Du and Zhang v3 §1 use the same conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Containment is impossible below the pattern length. At equal lengths a witnessing sublist is the entire word.",
+      "clause": "classical-avoidance",
+      "conclusion": "The Fishburn sets require avoiding both classical patterns 321 and the specified length-five pattern.",
+      "definitions": "Every used pattern is a permutation of its consecutive ranks. Mapping increasing values to those ranks preserves all pairwise comparisons, and Sublist selects positions in order with gaps allowed. Conversely any occurrence determines those values by sorting its entries.",
+      "dependencies": "List.foldr max 0, List.map, List.Sublist and strict order on ℕ.",
+      "hypotheses": "On the used full-rank patterns every assigned rank occurs in the mapped sublist, so its membership condition follows from that sublist.",
+      "nonvacuity": "A pattern list realizes its own occurrence with the identity assignment. The increasing list avoids all the nonincreasing patterns used here.",
+      "quantifiers": "Occurrence existentially chooses ranked values that are increasing on all ranks 1 through the pattern length.",
+      "scope_and_credit": "Egge v1 §1 p. 3 and Du and Zhang v3 §1 define the same classical avoidance and Fishburn classes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The count uses P_1 and P_0 at n=1, giving 1. The next two count values are 2 and 4.",
+      "clause": "pell-recurrence",
+      "conclusion": "The sequence is the Pell sequence with the index convention from the paper.",
+      "definitions": "The recursor equation at m+2 is P_(m+2)=2P_(m+1)+P_m.",
+      "dependencies": "Structural natural recursion and natural division by 2 with zero remainder.",
+      "hypotheses": "P_0=0 and P_1=1 uniquely fix the recurrence. The target uses n−1 only when n≥1.",
+      "nonvacuity": "Consecutive Pell numbers have opposite parity by the recurrence. The numerator is even at every positive length, as checked independently in Lean.",
+      "quantifiers": "The recurrence applies to each n≥2 after the two initial values.",
+      "scope_and_credit": "Egge v1 §10 p. 37, Egge 2003 §8 p. 23 and Du and Zhang v3 §4.3 all give the same Pell recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 each class is {[1]} and q=1. The assertions remain quantified at all larger lengths.",
+      "clause": "three-fishburn-counts",
+      "conclusion": "The conjunction a=b, b=c and c=q is equivalent by transitivity to each of a,b,c being q.",
+      "definitions": "The three cardinalities are for the fixed pairs (321,31452), (321,31524) and (321,41523). q is the exact integer Pell quotient.",
+      "dependencies": "The local avoidance and Pell definitions and Mathlib Set.ncard. Parity and set finiteness were checked independently.",
+      "hypotheses": "The only outer restriction is positive length. Finite verification through n=16 in the source is evidence about the conjecture.",
+      "nonvacuity": "The identity is in each finite class. Independent enumeration verifies the common counts 1,2,4,9,21,50,120,289 at n=1 through 8.",
+      "quantifiers": "For every n : ℕ with 1 ≤ n, with no finite upper bound.",
+      "scope_and_credit": "Egge v1 Conjecture 10.14 p. 37 gives the chain. Du and Zhang, arXiv:2302.13767v3, Theorems 4.4, 4.5 and 4.6 prove the counts for 31452, 31524 and 41523 respectively for all n≥1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the identity involution survives. Below length 4 an occurrence of 3412 is impossible.",
+      "clause": "involution-classes",
+      "conclusion": "The set consists of all involutions of [n] that avoid both 3412 and the specified classical pattern.",
+      "definitions": "The entry word[i] is a value from 1 through n. Subtraction of one converts it to an index. The equality at that index is the pointwise condition π(π(i+1))=i+1.",
+      "dependencies": "List.Perm, List.getD, natural subtraction and the same classical occurrence predicate.",
+      "hypotheses": "List.Perm fixes both length n and the value range, making both indexed reads valid and natural subtraction exact.",
+      "nonvacuity": "The increasing permutation belongs to every class. The classes are finite subsets of the permutation domain.",
+      "quantifiers": "Each position i<n satisfies the involution equation and both patterns are avoided by the entire word.",
+      "scope_and_credit": "Egge v1 Conjecture 10.14 p. 37 and Egge, arXiv:math/0307050v1, §§1 and 8 use the same notion of involution and classical avoidance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The patterns 3421 and 4312 have length four. The remaining 20 have length five.",
+      "clause": "table-3-membership",
+      "conclusion": "The frozen list has exactly the 22 patterns of the original table.",
+      "definitions": "The 22 distinct entries are both rows of Table 3 in order. Each entry is represented by its list of one-line values.",
+      "dependencies": "Lean List membership and the literal table3 definition.",
+      "hypotheses": "The quantified pattern is a member of Table 3. Avoidance of 3412 is common to all classes.",
+      "nonvacuity": "The list contains 22 distinct elements as verified against both PDFs.",
+      "quantifiers": "The terminal conjunct ranges over every member of this list.",
+      "scope_and_credit": "Egge v1 Table 3 p. 38 and the Pell rows of arXiv:math/0307050v1 §8 p. 24.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the cardinalities equal 1 for all 22 choices. The target covers unbounded positive n.",
+      "clause": "table-3-corollary",
+      "conclusion": "Equality of each involution count with a entails equality with all three counts and q.",
+      "definitions": "The value a is the first Fishburn count. The preceding equalities identify it with the second and third counts and with q.",
+      "dependencies": "Equality transitivity and symmetry, plus the cited written enumeration results. A Lean proof would require formal counterparts to all those uniform counts.",
+      "hypotheses": "The earlier Egge enumeration gives q for each corresponding involution class. The three later Fishburn formulas give the same q.",
+      "nonvacuity": "Every class contains the identity permutation. The independently compiled conditional bridge derives this entire conjunct from the cited uniform formulas.",
+      "quantifiers": "For each n≥1 and each of the 22 patterns independently.",
+      "scope_and_credit": "Egge v1 states the corollary in Conjecture 10.14 p. 37. Its written derivation combines Du and Zhang Theorems 4.4–4.6 with Egge 2003 §8 p. 24. Egge’s following paragraph on p. 38 poses a separate problem about a restricting interval-order bijection.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c079da392c47069c9b33f83dcb075613faaedba5257ce3e7d65c0394732d1bc0",
+  "repository": "lean4human/L4H-20261208-001647-C954-EggeFishburnPellConjecture1014",
+  "reviewer_operation": "site-review-GrC1WyUQtv3azvSJQ5kgldIIukims9LTd_oTH9sMAM0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 10.14 consists of the displayed universal chain on positive n and the following claim covering every pattern in Table 3. Both are present, including all 22 entries and both avoidance constraints on involutions. The definitions agree with the source under the shift from one-based to zero-based positions. The first Table 3 equality implies the two others via the displayed chain. The statements about n≤16 and the later literature are evidence and attribution. The paragraph after Table 3 additionally requests a restricting interval-order bijection and is a distinct source item.",
+  "source_digest": "c5b2d449975218323607d73623b5efa36dd8fb4d325da5212c85fa6b24066572",
+  "target_id": "proposition"
+}
