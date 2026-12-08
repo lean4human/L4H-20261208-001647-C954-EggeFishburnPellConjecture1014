@@ -24,6 +24,30 @@
           "value": "在每个正长度上，三个 Fishburn 置换类和 22 个模式避免对合类共享同一个 Pell 数计数公式。"
         }
       },
+      "review": {
+        "boundary_cases": "n=1 is included and gives 1 throughout. Length zero is outside the source conjecture. Below a pattern’s length, its avoidance is automatic.",
+        "correspondence": {
+          "conclusion": "The three Fishburn counts agree with (P_n+P_(n−1)+1)/2, and every specified involution count agrees with each Fishburn count.",
+          "correspondence": "The chained equalities and the Table 3 equality with the first count give all source equalities by transitivity. The two languages preserve exactly the same domains and comparisons.",
+          "definitions": "One-line permutations of [n], Fishburn bivincular avoidance, classical relative-order sublists, involutions, Pell recurrence and the 22 literal Table 3 patterns.",
+          "hypotheses": "Every positive length n, and every stated pattern of Table 3 in the involution conjunct.",
+          "reviewer": "site-review-GrC1WyUQtv3azvSJQ5kgldIIukims9LTd_oTH9sMAM0",
+          "scope": "The v1 origin is a conjecture and reports checks through n=16. Later written results cover all count equalities. The separate request below Table 3 asks for a global Fishburn to interval-order bijection restricting to one of these classes and the interval orders without a 3-element antichain.",
+          "source_statement": "Egge arXiv:2208.01484v1 §10 pp. 37–38, Conjecture 10.14 and Table 3. Definitions are in §1 pp. 1 and 3."
+        },
+        "dependencies": "Frozen Target.lean elaborates on Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Egge §8 and Du and Zhang Theorems 4.4–4.6 supply the mathematical count inputs for the published implication.",
+        "domains": "For each n≥1, permutation words are exactly rearrangements of [1,…,n]. Table 3 patterns are full-rank permutations of length four or five.",
+        "evidence": {
+          "audit_sha256": "f5e699005c80cb10a896cee87b31bb87f8abee17facf4f241d5ba4650b8a5d7c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c079da392c47069c9b33f83dcb075613faaedba5257ce3e7d65c0394732d1bc0"
+        },
+        "nonvacuity": "The identity belongs to all 25 finite classes. Independently verified finite enumeration through n=8 and exact Pell division at each positive n.",
+        "preparer": "site-publication-f51fd57435fa6953e3a7d573ad795390f549bf2a",
+        "reviewer": "site-review-GrC1WyUQtv3azvSJQ5kgldIIukims9LTd_oTH9sMAM0",
+        "source_sha256": "c5b2d449975218323607d73623b5efa36dd8fb4d325da5212c85fa6b24066572",
+        "target_digest": "2760930bec44f578afd6dc42b0739f39f7732a1bf89f2b989dfcb8ea2b18e391"
+      },
       "source": {
         "authors": [
           "Eric S. Egge"
@@ -34,7 +58,7 @@
         "revision": "f51fd57435fa6953e3a7d573ad795390f549bf2a",
         "sha256": "c5b2d449975218323607d73623b5efa36dd8fb4d325da5212c85fa6b24066572"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2760930bec44f578afd6dc42b0739f39f7732a1bf89f2b989dfcb8ea2b18e391"
     }
   }
