@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-001647-C954-EggeFishburnPellConjecture1014",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Write a permutation of $[n]=\\{1,\\ldots,n\\}$ as $\\pi_1\\cdots\\pi_n$. It is Fishburn if there are no indices $1\\le i<i+1<j\\le n$ with $\\pi_i=\\pi_j+1<\\pi_{i+1}$. A permutation avoids a classical pattern if it has no subsequence with the same length and relative order as the pattern. Write $F_n(\\tau_1,\\ldots,\\tau_k)$ for the Fishburn permutations of $[n]$ that avoid all $k$ patterns.\n\nLet $P_0=0$, $P_1=1$ and $P_n=2P_{n-1}+P_{n-2}$ for $n\\ge 2$. Egge conjectured that, for every integer $n\\ge 1$,\n$$|F_n(321,31452)|=|F_n(321,31524)|=|F_n(321,41523)|=\\frac{P_n+P_{n-1}+1}{2}.$$\n\nAs a consequence, for every $n\\ge 1$ and each pattern $\\sigma$ in Table 3, the number of involutions of $[n]$ (permutations $\\pi$ with $\\pi\\circ\\pi=\\mathrm{id}$) that avoid both $3412$ and $\\sigma$ is equal to each of the three Fishburn counts. Egge’s earlier enumeration gives the same Pell-number expression for each such involution count.\n\nThe patterns in Table 3 are $3421$, $4312$, $32541$, $52143$, $51432$, $43251$, $25431$, $53214$, $14352$, $15324$, $41325$, $24315$, $21534$, $23154$, $21453$, $31254$, $13542$, $15243$, $42135$, $32415$, $54231$, $53421$.",
+          "title": "Egge’s Conjecture 10.14 on Pell-number counts for three classes of Fishburn permutations",
+          "value": "The same Pell-number formula counts three Fishburn classes and 22 classes of pattern-avoiding involutions at each positive length."
+        },
+        "zh": {
+          "statement": "将 $[n]=\\{1,\\ldots,n\\}$ 的置换写成单行记号 $\\pi_1\\cdots\\pi_n$。若不存在下标 $1\\le i<i+1<j\\le n$ 使得 $\\pi_i=\\pi_j+1<\\pi_{i+1}$，则称其为 Fishburn 置换。若置换没有与给定经典模式等长且相对次序相同的子序列，则称它避免该模式。记 $F_n(\\tau_1,\\ldots,\\tau_k)$ 为 $[n]$ 上避免所列全部 $k$ 个模式的 Fishburn 置换集合。\n\n设 $P_0=0$、$P_1=1$，且当 $n\\ge 2$ 时 $P_n=2P_{n-1}+P_{n-2}$。Egge 猜想对每个整数 $n\\ge 1$，都有\n$$|F_n(321,31452)|=|F_n(321,31524)|=|F_n(321,41523)|=\\frac{P_n+P_{n-1}+1}{2}.$$\n\n作为推论，对每个 $n\\ge 1$ 和表 3 中的每个模式 $\\sigma$，同时避免 $3412$ 和 $\\sigma$ 的 $[n]$ 上对合（满足 $\\pi\\circ\\pi=\\mathrm{id}$ 的置换）的个数，等于上面三个 Fishburn 类各自的个数。Egge 早先已证明这些对合各类的计数等于同一个 Pell 数表达式。\n\n表 3 所列模式为 $3421$, $4312$, $32541$, $52143$, $51432$, $43251$, $25431$, $53214$, $14352$, $15324$, $41325$, $24315$, $21534$, $23154$, $21453$, $31254$, $13542$, $15243$, $42135$, $32415$, $54231$, $53421$。",
+          "title": "Egge 关于三类 Fishburn 置换的 Pell 数计数猜想 10.14",
+          "value": "在每个正长度上，三个 Fishburn 置换类和 22 个模式避免对合类共享同一个 Pell 数计数公式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Eric S. Egge"
+        ],
+        "locator": "Eric S. Egge, Pattern-Avoiding Fishburn Permutations and Ascent Sequences, arXiv:2208.01484v1 (2022). §10, Conjecture 10.14, p. 37, and Table 3, p. 38. Definitions in §1, pp. 1 and 3.",
+        "path": "README.md",
+        "prior_credit": "Eric S. Egge proposed the three Fishburn counts in 2022 and reported verification through n = 16. Egge previously proved the involution enumerations for the 22 patterns (arXiv:math/0307050v1, §8, p. 24, 2003 preprint and 2004 journal article). Yujie Du and Philip B. Zhang proved the three Fishburn formulas for n ≥ 1 in arXiv:2302.13767v3, Theorems 4.4–4.6 (2024). The Fishburn and involution formulas together give the Table 3 corollary.",
+        "revision": "f51fd57435fa6953e3a7d573ad795390f549bf2a",
+        "sha256": "c5b2d449975218323607d73623b5efa36dd8fb4d325da5212c85fa6b24066572"
+      },
+      "state": "preparing",
+      "target_digest": "2760930bec44f578afd6dc42b0739f39f7732a1bf89f2b989dfcb8ea2b18e391"
+    }
+  }
 }
